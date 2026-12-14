@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Heatmap Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Habit Heatmap Tracker</h1>
+      <p class="subtitle">Track your habits with a live timer and a GitHub-style intensity heatmap (every 0.5 hr = 1 level).</p>
+    </header>
+
+    <!-- Habit Selector & Add Habit -->
+    <section class="card controls-card">
+      <div class="habit-row">
+        <label for="habitSelect">Active Habit:</label>
+        <select id="habitSelect"></select>
+        <input type="text" id="newHabitInput" placeholder="New habit (e.g. DSA, Web Dev)" />
+        <button id="addHabitBtn" class="btn btn-secondary">+ Add Habit</button>
+      </div>
+    </section>
+
+    <!-- Timer & Stats -->
+    <section class="grid-2">
+      <div class="card timer-card">
+        <h2>Focus Timer</h2>
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+        <div class="timer-buttons">
+          <button id="startPauseBtn" class="btn btn-primary">Start</button>
+          <button id="saveSessionBtn" class="btn btn-success" disabled>Log Session</button>
+          <button id="resetTimerBtn" class="btn btn-ghost">Reset</button>
+        </div>
+        <div class="manual-log">
+          <span>Or log manually:</span>
+          <input type="number" id="manualMinutes" min="1" max="600" placeholder="mins (e.g. 30)" />
+          <button id="manualLogBtn" class="btn btn-secondary">Add</button>
+        </div>
+      </div>
+
+      <div class="card stats-card">
+        <h2>Time Summary</h2>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Today</span>
+            <span class="stat-value" id="dailyTotal">0.0 hrs</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">This Week</span>
+            <span class="stat-value" id="weeklyTotal">0.0 hrs</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">This Month</span>
+            <span class="stat-value" id="monthlyTotal">0.0 hrs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heatmap -->
+    <section class="card heatmap-card">
+      <div class="heatmap-header">
+        <h2>Activity Heatmap (Last 26 Weeks)</h2>
+        <div class="legend">
+          <span>Less</span>
+          <span class="cell level-0" title="0 hrs"></span>
+          <span class="cell level-1" title="0.5+ hrs"></span>
+          <span class="cell level-2" title="1.0+ hrs"></span>
+          <span class="cell level-3" title="1.5+ hrs"></span>
+          <span class="cell level-4" title="2.0+ hrs"></span>
+          <span>More</span>
+        </div>
+      </div>
+      <div id="heatmapGrid" class="heatmap-grid"></div>
+      <p id="heatmapTooltip" class="heatmap-tooltip">Hover over any square to see date & hours.</p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
